@@ -420,9 +420,23 @@ vim.lsp.config("ts_ls", {
   capabilities = lsp_capabilities,
 })
 
+-- Workspace root markers for Python servers: lets pyright pick up
+-- pyproject.toml/pyrightconfig.json (venv, analysis settings) and ruff its config.
+local python_root_markers = {
+  "pyproject.toml",
+  "pyrightconfig.json",
+  "ruff.toml",
+  ".ruff.toml",
+  "setup.py",
+  "setup.cfg",
+  "requirements.txt",
+  ".git",
+}
+
 vim.lsp.config("pyright", {
   cmd = { "pyright-langserver", "--stdio" },
   filetypes = { "python" },
+  root_markers = python_root_markers,
   capabilities = lsp_capabilities,
   settings = {
     python = {
@@ -442,6 +456,7 @@ vim.lsp.config("pyright", {
 vim.lsp.config("ruff", {
   cmd = { "ruff", "server" },
   filetypes = { "python" },
+  root_markers = python_root_markers,
 })
 
 vim.lsp.config("clangd", {
